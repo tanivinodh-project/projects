@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">S</div><div><strong>Signal</strong><span>Automatic job capture</span></div></div>
+
+  <section id="auth" hidden>
+    <h1>Connect Signal</h1>
+    <p>Sign in once. Signal will detect job details and capture completed applications automatically.</p>
+    <input id="email" type="email" placeholder="Email" autocomplete="email">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="signin">Sign in</button>
+    <button class="ghost" id="signup">Create account</button>
+    <div id="authmsg"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="status"><i></i><div><strong>Automatic capture is on</strong><span id="user"></span></div></div>
+    <div id="reading" class="reading">Reading this page…</div>
+    <div id="preview" class="preview" hidden>
+      <div class="eyebrow"><span id="ats">Job page detected</span><b id="confidence"></b></div>
+      <h2 id="role"></h2>
+      <p id="company"></p>
+      <div id="details" class="meta"></div>
+    </div>
+    <p class="note">No typing is required. Click the job site’s final Submit button and Signal will save the application after the submission flow completes.</p>
+    <div class="waiting-state"><strong>Waiting for submission</strong><span>Nothing has been added to your tracker yet.</span></div>
+    <a href="https://signal-career-chief.lovable.app" target="_blank">Open dashboard ↗</a>
+    <button class="text" id="signout">Sign out</button>
+    <div id="msg"></div>
+  </section>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

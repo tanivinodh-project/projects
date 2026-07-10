@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Signal \u2014 Automatic Job Tracker",
+  "version": "1.7.0",
+  "description": "Detects job details locally and sends an application to Signal only after the job site confirms submission.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://signal-career-chief.lovable.app/*",
+    "https://zvypckekliurlkpkmhbw.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Signal"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "version_name": "1.7 \u2014 capture only after confirmed submission"
+}
